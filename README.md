@@ -3,8 +3,8 @@
 An interactive dashboard and website presenting structured information about Infosys Limited:
 company profile, leadership, founders and associated companies.
 
-**Live website:** <your Vercel URL>
-**Repository:** <your GitHub URL>
+**Live website:** https://infosys-intelligence-arati.vercel.app/
+**Repository:** https://github.com/Arati9703/infosys-company-intelligence
 
 ## Project structure
 | Folder | Contents |
