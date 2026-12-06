@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infosys Company Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f4f6f9;--surface:#fff;--ink:#14212e;--muted:#5b6978;--line:#dbe1e8;--brand:#0b5c8e;--accent:#d98a14;--soft:#e6f0f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--surface:#17222e;--ink:#e8eef4;--muted:#94a3b3;--line:#27384a;--brand:#5fb0e6;--accent:#f0b24a;--soft:#1c3040}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+a{color:var(--brand)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:10px 20px;overflow-x:auto}
+nav b{font-family:Newsreader,serif;font-size:19px;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:6px;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--soft);color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:0 20px 60px}
+section{padding-top:48px}
+h2{font-size:28px;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.hero{padding-top:44px}
+.hero h1{font-size:clamp(34px,6vw,56px);max-width:18ch}
+.hero p{max-width:65ch;color:var(--muted);font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font:600 30px Newsreader,serif;color:var(--brand)}
+.stat span{color:var(--muted);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fact h3{font:600 14px "IBM Plex Sans",sans-serif;color:var(--muted);margin-bottom:4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:16px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-left-color:var(--accent)}
+.card h3{font-size:19px}
+.card .role{font-size:14px;color:var(--muted)}
+.tag{align-self:flex-start;font-size:12px;background:var(--soft);color:var(--brand);padding:2px 8px;border-radius:99px}
+.count{color:var(--muted);font-size:14px;margin:0 0 12px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.chart h3{font-size:18px;margin-bottom:10px}
+.chart div{position:relative;height:280px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);max-width:620px;width:calc(100% - 32px);padding:24px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{font-size:26px}
+dialog .links{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+dialog button{font:inherit;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:24px;color:var(--muted)}
+#err{display:none;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:18px;margin-top:24px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><b>Infosys Intelligence</b><a href="#overview">Overview</a><a href="#leadership">Leadership</a><a href="#founders">Founders</a><a href="#network">Network</a><a href="#insights">Insights</a></nav>
+<main>
+<div id="err">
+  <b>The data files could not be loaded.</b>
+  <p>Browsers block local file loading. Either run a local server (<code>python -m http.server</code>) or select your four cleaned CSV files here:</p>
+  <input type="file" id="picker" accept=".csv" multiple>
+</div>
+
+<section class="hero" id="overview">
+  <h1 id="cName">Infosys Limited</h1>
+  <p id="cOverview">Loading company data…</p>
+  <div class="stats" id="stats"></div>
+  <div class="facts" id="facts"></div>
+</section>
+
+<section id="leadership">
+  <h2>Leadership and executives</h2>
+  <p class="sub">Search by name, role or background. Select a card for the full profile and links.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search name, designation or biography" aria-label="Search leadership">
+    <select id="dept" aria-label="Filter by department"></select>
+    <select id="cat" aria-label="Filter by role category"></select>
+  </div>
+  <p class="count" id="lcount"></p>
+  <div class="grid" id="lgrid"></div>
+</section>
+
+<section id="founders">
+  <h2>Founders</h2>
+  <p class="sub">The people who started Infosys in 1981.</p>
+  <div class="grid" id="fgrid"></div>
+</section>
+
+<section id="network">
+  <h2>Company network</h2>
+  <p class="sub">Subsidiaries and associated companies, with how each relates to Infosys.</p>
+  <div class="tools">
+    <input id="nq" type="search" placeholder="Search company or description" aria-label="Search companies">
+    <select id="rel" aria-label="Filter by relationship"></select>
+  </div>
+  <p class="count" id="ncount"></p>
+  <div class="grid" id="ngrid"></div>
+</section>
+
+<section id="insights">
+  <h2>Data insights</h2>
+  <p class="sub">Charts are built from the cleaned dataset and update with the leadership filters above.</p>
+  <div class="charts">
+    <div class="chart"><h3>Leadership by department</h3><div><canvas id="c1"></canvas></div></div>
+    <div class="chart"><h3>Leadership by role category</h3><div><canvas id="c2"></canvas></div></div>
+    <div class="chart"><h3>Network by relationship type</h3><div><canvas id="c3"></canvas></div></div>
+    <div class="chart"><h3>Network by industry</h3><div><canvas id="c4"></canvas></div></div>
+  </div>
+</section>
+</main>
+<footer>Data collected from public Infosys sources. Designations reflect the research snapshot and may have changed.</footer>
+
+<dialog id="dlg"></dialog>
+
+<script>
+const FILES={profile:"Infosys_Company_Profile_Cleaned.csv",founders:"Infosys_Founders_Cleaned.csv",leadership:"Infosys_Leadership_Cleaned.csv",network:"Infosys_Company_Network_Cleaned.csv"};
+const D={profile:[],founders:[],leadership:[],network:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function url(v){ // strips any markdown link wrapping and allows only http(s)
+  if(!v)return "";
+  const m=String(v).match(/\]\((https?:\/\/[^)]+)\)/)||String(v).match(/(https?:\/\/[^\s)\]]+)/);
+  return m?m[1]:"";
+}
+function category(d){
+  const t=(d||"").toLowerCase();
+  if(/ceo|chief executive/.test(t)&&!/chief delivery/.test(t))return "CEO";
+  if(/independent director/.test(t))return "Independent Director";
+  if(/chairman|co-founder/.test(t))return "Chairman";
+  if(/chief/.test(t))return "C-suite Officer";
+  if(/evp|executive vice president|head/.test(t))return "EVP / Business Head";
+  return "Other";
+}
+let charts={};
+function count(arr,fn){const m={};arr.forEach(x=>{const k=fn(x)||"Unspecified";m[k]=(m[k]||0)+1});return m}
+function draw(id,type,obj){
+  const labels=Object.keys(obj),data=Object.values(obj);
+  if(charts[id])charts[id].destroy();
+  const pal=["#0b5c8e","#d98a14","#2e9c8f","#7a5ea8","#c4503f","#5b8c3a","#8a97a5","#3a7bd5"];
+  const text=getComputedStyle(document.body).color;
+  charts[id]=new Chart($(id),{type,data:{labels,datasets:[{data,backgroundColor:type==="bar"?"#0b5c8e":pal,borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:type==="bar"?"y":"x",
+      plugins:{legend:{display:type!=="bar",position:"bottom",labels:{color:text}}},
+      scales:type==="bar"?{x:{ticks:{color:text,precision:0},beginAtZero:true},y:{ticks:{color:text}}}:{}}});
+}
+function fill(sel,label,values){
+  sel.innerHTML=`<option value="">${label}</option>`+[...new Set(values)].filter(Boolean).sort().map(v=>`<option>${esc(v)}</option>`).join("");
+}
+function overview(){
+  const p=D.profile[0]||{};
+  $("cName").textContent=p.Company_Name||"Infosys Limited";
+  $("cOverview").textContent=p.Overview||"";
+  const s=[[D.leadership.length,"Leadership profiles"],[D.founders.length,"Founders"],[D.network.length,"Network companies"],[p.Founded_Year||"–","Year founded"]];
+  $("stats").innerHTML=s.map(([n,l])=>`<div class="stat"><b>${esc(n)}</b><span>${l}</span></div>`).join("");
+  const src=url(p.Source_URL);
+  const f=[["Industry",p.Industry],["Business domain",p.Business_Domain],["Headquarters",p.Headquarters],["Operating locations",p.Operating_Locations],["Products and services",p.Products_Services]];
+  $("facts").innerHTML=f.map(([k,v])=>`<div class="fact"><h3>${k}</h3>${esc(v)}</div>`).join("")+
+    (src?`<div class="fact"><h3>Source</h3><a href="${esc(src)}" target="_blank" rel="noopener">Official Infosys overview</a></div>`:"");
+}
+function filteredLeaders(){
+  const q=$("q").value.toLowerCase(),d=$("dept").value,c=$("cat").value;
+  return D.leadership.filter(x=>(!d||x.Department===d)&&(!c||category(x.Designation)===c)&&
+    (!q||[x.Executive_Name,x.Designation,x.Department,x.Biography].join(" ").toLowerCase().includes(q)));
+}
+function leaders(){
+  const L=filteredLeaders();
+  $("lcount").textContent=`Showing ${L.length} of ${D.leadership.length} profiles`;
+  $("lgrid").innerHTML=L.length?L.map(x=>`<button class="card" data-id="${esc(x.Executive_ID)}"><h3>${esc(x.Executive_Name)}</h3><span class="role">${esc(x.Designation)}</span><span class="tag">${esc(x.Department)}</span></button>`).join(""):`<div class="empty">No profiles match. Clear the search or filters.</div>`;
+  draw("c1","bar",count(L,x=>x.Department));
+  draw("c2","doughnut",count(L,x=>category(x.Designation)));
+}
+function founders(){
+  $("fgrid").innerHTML=D.founders.map(x=>`<button class="card" data-f="${esc(x.Founder_ID)}"><h3>${esc(x.Founder_Name)}</h3><span class="tag">${esc(x.Founder_Role)}</span></button>`).join("");
+}
+function network(){
+  const q=$("nq").value.toLowerCase(),r=$("rel").value;
+  const N=D.network.filter(x=>(!r||x.Relationship_Type===r)&&(!q||[x.Company_Name,x.Description,x.Industry].join(" ").toLowerCase().includes(q)));
+  $("ncount").textContent=`Showing ${N.length} of ${D.network.length} companies`;
+  $("ngrid").innerHTML=N.length?N.map(x=>{const u=url(x.Source_URL);return `<div class="card" style="cursor:default"><h3>${esc(x.Company_Name)}</h3><span class="tag">${esc(x.Relationship_Type)}</span><span class="role">${esc(x.Industry)}</span><span>${esc(x.Description)}</span>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Source</a>`:""}</div>`}).join(""):`<div class="empty">No companies match.</div>`;
+  draw("c3","doughnut",count(N,x=>x.Relationship_Type));
+  draw("c4","bar",count(N,x=>x.Industry));
+}
+function modal(html){const d=$("dlg");d.innerHTML=html+`<form method="dialog"><button>Close</button></form>`;d.showModal()}
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".card[data-id]");
+  if(c){const x=D.leadership.find(v=>v.Executive_ID===c.dataset.id);const li=url(x.LinkedIn_URL),s=url(x.Source_URL);
+    modal(`<h2>${esc(x.Executive_Name)}</h2><p class="role">${esc(x.Designation)}</p><p>${esc(x.Biography)}</p><div class="links">${li?`<a href="${esc(li)}" target="_blank" rel="noopener">LinkedIn profile</a>`:`<span class="role">LinkedIn profile not publicly confirmed</span>`}${s?`<a href="${esc(s)}" target="_blank" rel="noopener">Source</a>`:""}</div>`);return}
+  const f=e.target.closest(".card[data-f]");
+  if(f){const x=D.founders.find(v=>v.Founder_ID===f.dataset.f);const s=url(x.Source_URL);
+    modal(`<h2>${esc(x.Founder_Name)}</h2><p class="role">${esc(x.Founder_Role)}</p><p>${esc(x.Biography)}</p><div class="links">${s?`<a href="${esc(s)}" target="_blank" rel="noopener">Source</a>`:""}</div>`)}
+});
+function render(){
+  overview();
+  fill($("dept"),"All departments",D.leadership.map(x=>x.Department));
+  fill($("cat"),"All role categories",D.leadership.map(x=>category(x.Designation)));
+  fill($("rel"),"All relationship types",D.network.map(x=>x.Relationship_Type));
+  leaders();founders();network();
+}
+["q","dept","cat"].forEach(i=>$(i).addEventListener("input",leaders));
+["nq","rel"].forEach(i=>$(i).addEventListener("input",network));
+
+const parse=t=>Papa.parse(t,{header:true,skipEmptyLines:true}).data;
+async function load(){
+  try{
+    for(const k in FILES){
+      const r=await fetch("data/"+FILES[k]);
+      if(!r.ok)throw new Error(FILES[k]);
+      D[k]=parse(await r.text());
+    }
+    render();
+  }catch(e){$("err").style.display="block";$("cOverview").textContent="Waiting for data files."}
+}
+$("picker").addEventListener("change",async e=>{
+  for(const f of e.target.files){
+    const n=f.name.toLowerCase(),t=await f.text();
+    if(n.includes("profile"))D.profile=parse(t);
+    else if(n.includes("founder"))D.founders=parse(t);
+    else if(n.includes("leader"))D.leadership=parse(t);
+    else if(n.includes("network"))D.network=parse(t);
+  }
+  $("err").style.display="none";render();
+});
+load();
+</script>
+</body>
+</html>
