@@ -4,17 +4,21 @@ An interactive dashboard and website presenting structured information about Inf
 company profile, leadership, founders and associated companies.
 
 **Live website:** https://infosys-intelligence-arati.vercel.app/
+
 **Repository:** https://github.com/Arati9703/infosys-company-intelligence
 
 ## Project structure
 | Folder | Contents |
 |---|---|
 | 01_Research | Research workbook and AI-generated summaries (Word) |
-| 02_Web_Scraping | Scraping notebook and `scrape_infosys.py` |
+| 02_Web_Scraping | Scraping notebook, `scrape_infosys.py`, raw page text and scraped CSVs |
 | 03_Data_Cleaning | Cleaned datasets and data-quality report |
+| 05_PowerBI | Single-page Power BI dashboard (`Infosys_Dashboard.pbix`) and PDF export |
 | 06_Website | Dashboard website (`index.html` + `data/`) |
 | 07_Dataset | Final structured datasets, scraped data, verification report |
-| 08_Website_dashboard_Screenshots | Website dashboard screenshots.
+| 08_Website_dashboard_Screenshots | Dashboard screenshots and automation evidence |
+
+Data is stored as structured CSV files (no separate database was used).
 
 ## Data collection and automation
 1. **Official website (Playwright).** `scrape_infosys.py` opens the official Infosys
@@ -25,8 +29,8 @@ company profile, leadership, founders and associated companies.
    services, operations and geography. The text was cleaned, de-duplicated and filtered into
    `Infosys_Relevant_Sections.csv` (19 records).
 3. **Structured research.** Company profile, founder biographies, executive biographies, LinkedIn
-   links and company-network data were compiled from official Infosys pages into an Excel workbook,
-   then cleaned and validated with Python (Pandas).
+   links and company-network data were compiled manually from official Infosys pages into an Excel
+   workbook, then cleaned and validated with Python (Pandas).
 4. **Verification.** The scraped official pages were compared with the research dataset:
    Executive Committee 14/14, Board 8/8 (the official page also lists the CEO, who is counted in
    the Executive Committee in our dataset) and Founders 7/7 matched by name.
@@ -39,15 +43,19 @@ publicly confirmed, so they are left blank rather than invented.
 
 ## AI tools and technologies
 - **ChatGPT / Claude:** drafted company and executive summaries, supported role categorisation and
-  data-cleaning guidance, and assisted with building the dashboard. All output was checked against
-  the collected biographies and official pages.
+  data-cleaning guidance, and assisted with building the dashboard. Summaries were reviewed against
+  the collected biographies, and unsupported wording was removed.
 - **Python:** Pandas, Requests, BeautifulSoup, Playwright.
 - **Frontend:** HTML, CSS, JavaScript, Chart.js, PapaParse.
+- **BI tool:** Power BI Desktop.
 - **Deployment:** GitHub and Vercel.
 
 ## Dashboard features
 Company overview, leadership search with department and role filters, clickable profile cards with
 biography and LinkedIn link, founders, company network with filters, and four interactive charts.
+
+A Power BI dashboard was also built from the same cleaned datasets, covering the
+company overview, leadership, founders and company network.
 
 ## Challenges and how they were solved
 - **Official site blocked automated requests (HTTP 403).** Plain `requests` calls to infosys.com,
