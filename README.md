@@ -14,6 +14,7 @@ company profile, leadership, founders and associated companies.
 | 03_Data_Cleaning | Cleaned datasets and data-quality report |
 | 06_Website | Dashboard website (`index.html` + `data/`) |
 | 07_Dataset | Final structured datasets, scraped data, verification report |
+| 08_Website_dashboard_Screenshots | Website dashboard screenshots.
 
 ## Data collection and automation
 1. **Official website (Playwright).** `scrape_infosys.py` opens the official Infosys
