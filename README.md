@@ -34,7 +34,7 @@ Data is stored as structured CSV files (no separate database was used).
 4. **Verification.** The scraped official pages were compared with the research dataset:
    Executive Committee 14/14, Board 8/8 (the official page also lists the CEO, who is counted in
    the Executive Committee in our dataset) and Founders 7/7 matched by name.
-   See `Infosys_Verification_Report.csv`.
+   stored in `Infosys_Verification_Report.csv`.
 
 ## Data processing
 Duplicate records removed, text trimmed, missing values documented, URLs validated. Final datasets:
