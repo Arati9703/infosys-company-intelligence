@@ -1,6 +1,6 @@
 # Infosys Company Intelligence Platform
 
-An interactive dashboard and website presenting structured information about Infosys Limited:
+An interactive website and dashboard presenting structured information about Infosys Limited:
 company profile, leadership, founders and associated companies.
 
 **Live website:** https://infosys-intelligence-arati.vercel.app/
